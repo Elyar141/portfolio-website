@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet" />
+  <title>Studio – Elshan Azadi</title>
+  <link rel="stylesheet" href="case-deck.css" />
+  <script src="case-deck.js"></script>
+  <style>
+    /* Studio only: the three old screens stacked, and the levels diagram. */
+    .cascade { position: relative; aspect-ratio: 1.55; }
+    .cascade .pic { position: absolute; width: 62%; }
+    .cascade .pic:nth-child(1) { left: 0;   top: 0; }
+    .cascade .pic:nth-child(2) { left: 19%; top: 29%; }
+    .cascade .pic:nth-child(3) { left: 38%; top: 58%; }
+    .cascade .pic img { box-shadow: 0 0 0 1px rgba(60,20,20,.08), 0 14px 34px -20px rgba(60,20,20,.35); }
+    .cascade .tag {
+      position: absolute; z-index: 3; top: 8px; right: 8px;
+      font-size: 11px; font-weight: 500; color: #3d2a55;
+      background: rgba(255,255,255,.9); padding: 3px 8px; border-radius: 999px;
+    }
+    .lv-card { color: var(--ink); width: 100%; max-width: 860px; }
+    .lv { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.4vw, 36px); }
+    .lv-head { padding-bottom: 8px; border-bottom: 1.5px solid var(--ink); font-weight: 600; font-size: 16px; }
+    .lv ol { list-style: none; }
+    .lv li { display: grid; grid-template-columns: 4.6rem 1fr; gap: 10px; align-items: baseline;
+             padding: 11px 0; border-bottom: 1px solid rgba(25,23,18,.14); font-size: 16px; font-weight: 500; }
+    .lv li:last-child { border-bottom: 0; }
+    .lv small { font-size: 13px; font-weight: 400; color: var(--soft); }
+    .lv em { display: block; font-style: normal; font-weight: 400; font-size: 14px; color: var(--soft); margin-top: 3px; }
+    .lv .app { color: #4b2f6e; font-weight: 600; }
+    .lv-before li:nth-child(2) span { padding-left: 1em; }
+    .lv-before li:nth-child(3) span { padding-left: 2em; }
+    .lv-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+                margin-top: 18px; padding-top: 12px; border-top: 1.5px solid var(--ink); }
+    .lv-stats small { display: block; font-size: 13px; color: var(--soft); margin-bottom: 4px; }
+    .lv-stats b { font-size: clamp(22px, 2.4vw, 32px); font-weight: 600; letter-spacing: -.02em; }
+    .lv-stats s { text-decoration: none; font-weight: 400; color: var(--soft); }
+    @media (max-width: 700px) {
+      .lv { grid-template-columns: 1fr; }
+      .cascade { aspect-ratio: 1.2; }
+      .cascade .pic { width: 72%; }
+      .cascade .pic:nth-child(2) { left: 14%; top: 30%; }
+      .cascade .pic:nth-child(3) { left: 28%; top: 60%; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="site-nav" aria-label="Main">
+    <a href="index.html">Elshan Azadi</a>
+    <a href="index.html#work">Work</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+
+  <main class="deck">
+
+    <!-- 00 · Title ─────────────────────────────────────── -->
+    <section class="slide slide--hero" id="intro">
+      <div>
+        <p class="eyebrow">Navigation redesign<span>·</span>2026<span>·</span>lilaquadrat</p>
+        <h1>Studio, rebuilt</h1>
+        <p class="hero-line">Studio is where lilaquadrat's customers run their websites, shops and events. A company owns projects, and every project has its own apps. In use, people got lost: every level looked the same, and reaching the same app in another project took seven clicks. As the only designer, I rebuilt the structure, the interaction and the front end while customers kept working in it.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Product designer, sole design owner</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Owned</dt><dd>IA, interaction, visual system, front end</dd></div>
+        <div><dt>Context</dt><dd>Live customers throughout, no downtime</dd></div>
+      </dl>
+    </section>
+
+    <!-- 01 · Problem: the maze ──────────────────────────── -->
+    <section class="slide slide--split" id="maze">
+      <p class="label">Problem</p>
+      <div class="words">
+        <h2>Every level looked the same, so nobody knew where they were</h2>
+        <p>Company, project and app were all the same tile. The company page and the project page both showed a grid called Apps, and only the breadcrumb, in small type at the very top, told you which level you were on.</p>
+      </div>
+      <figure>
+        <div class="cascade">
+          <div class="pic"><img src="projects/Studio%20V2/legacy-root.webp" alt="Old Studio, all companies: each company as a heading with plain tiles for its projects." loading="lazy"></div>
+          <div class="pic"><img src="projects/Studio%20V2/legacy-company-apps.webp" alt="Old Studio, a company page: a grid headed Apps, and a grid headed Projects under it." loading="lazy"><span class="tag">“Apps”</span></div>
+          <div class="pic"><img src="projects/Studio%20V2/legacy-project-apps.webp" alt="Old Studio, a project page inside that company: another grid headed Apps." loading="lazy"><span class="tag">also “Apps”</span></div>
+        </div>
+      </figure>
+    </section>
+
+    <!-- 02 · Before: seven clicks ───────────────────────── -->
+    <section class="slide slide--split">
+      <p class="label">Before</p>
+      <div class="words">
+        <h2>Seven clicks to reach the same app in another project</h2>
+        <p>From one project's Customers to another's: up to the project, the company, the list of every company, then down into the other company, its project, and Customers again. The last click reopens the app you were already in.</p>
+      </div>
+      <figure class="pic">
+        <video muted loop playsinline preload="metadata" poster="projects/Studio%20V2/staged/before-poster.jpg"
+               aria-label="Old Studio: from one project's Customers list, back up through the project, the company and the list of every company, down into another company and project, and back into Customers.">
+          <source src="projects/Studio%20V2/staged/before.mp4" type="video/mp4">
+        </video>
+      </figure>
+    </section>
+
+    <!-- 03 · Solution: one level less ───────────────────── -->
+    <section class="slide" id="level">
+      <p class="label">Solution</p>
+      <div class="words">
+        <h2>Seven clicks became three by removing a level</h2>
+        <p>People work inside a project, not inside a company. So the dashboard lists projects directly, and the company became a label on each card and a filter in the header.</p>
+      </div>
+      <div class="lv-card">
+        <div class="lv">
+          <div class="lv-before">
+            <div class="lv-head">Before</div>
+            <ol>
+              <li><small>Level 1</small><span>All companies</span></li>
+              <li><small>Level 2</small><span>Company · apps + projects</span></li>
+              <li><small>Level 3</small><span>Project · apps</span></li>
+              <li><small>The app</small><span class="app">Customers</span></li>
+            </ol>
+          </div>
+          <div>
+            <div class="lv-head">After</div>
+            <ol>
+              <li><small>Level 1</small><span>Projects<em>Company is a label and a filter</em></span></li>
+              <li><small>The app</small><span class="app">Customers<em>Switch project here, no page change</em></span></li>
+            </ol>
+          </div>
+        </div>
+        <div class="lv-stats">
+          <div><small>Clicks</small><b><s>7</s> → 3</b></div>
+          <div><small>Levels climbed</small><b><s>3</s> → 0</b></div>
+          <div><small>App re-selected</small><b><s>1</s> → 0</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · Solution: one panel ────────────────────────── -->
+    <section class="slide slide--split" id="panel">
+      <p class="label">Solution</p>
+      <div class="words">
+        <h2>One panel, reachable from every screen</h2>
+        <p>A bar at the top of every screen opens one panel: this project's apps, its pages, and every other project. Pick another project and you stay on the screen you were on.</p>
+        <p>The two decisions only work together. Without the panel, one level fewer is still a climb. Without removing the level, the panel is a shortcut through a maze that's still there.</p>
+      </div>
+      <figure class="pic">
+        <video muted loop playsinline preload="metadata" poster="projects/Studio%20V2/staged/panel-poster.jpg"
+               aria-label="The page editor with the global panel open at the top: the project's apps as tiles, then its page list, then closed again, without leaving the editor.">
+          <source src="projects/Studio%20V2/staged/panel.mp4" type="video/mp4">
+        </video>
+      </figure>
+    </section>
+
+    <!-- 05 · Redesigned: the whole flow ─────────────────── -->
+    <section class="slide">
+      <p class="label">Redesigned</p>
+      <div class="words">
+        <h2>Switch project, stay on Customers</h2>
+        <p>The same task as before: from the dashboard into one project's Customers, across to another project's Customers, then on to Team and the App Store, all from the one panel.</p>
+      </div>
+      <figure class="pic">
+        <video muted loop playsinline preload="metadata" poster="projects/Studio%20V2/staged/after-poster.jpg"
+               aria-label="The rebuilt Studio: the panel opens over the dashboard and goes into the Event project's Customers, switches to the Website project while staying on Customers, then opens Team and the App Store from the same panel.">
+          <source src="projects/Studio%20V2/staged/after.mp4" type="video/mp4">
+        </video>
+      </figure>
+    </section>
+
+    <!-- 06 · Redesigned: dashboard ──────────────────────── -->
+    <section class="slide slide--split">
+      <p class="label">Redesigned</p>
+      <div class="words">
+        <h2>The dashboard lists projects, and the company is a label</h2>
+        <p>Favourites on top, every other project below. No company page to pass through on the way in.</p>
+      </div>
+      <figure class="pic">
+        <img src="projects/Studio%20V2/staged/dashboard.webp" alt="The new dashboard: a favourite project on top, the other projects below, each card labelled with its company." loading="lazy">
+      </figure>
+    </section>
+
+    <!-- 07 · Redesigned: the same rules ─────────────────── -->
+    <section class="slide">
+      <p class="label">Redesigned</p>
+      <div class="words">
+        <h2>The same rules, everywhere else</h2>
+        <p>A record opens in a side panel instead of on a new page, and permissions are set per app.</p>
+      </div>
+      <figure>
+        <div class="duo">
+          <div class="pic"><img src="projects/Studio%20V2/staged/customer-record.webp" alt="A new customer opening in a side panel over the Customers list: person or company, personal data, a duplicate warning and address fields." loading="lazy"></div>
+          <div class="pic"><img src="projects/Studio%20V2/staged/team-permissions.webp" alt="A team member's panel with permissions per app, grouped under Media and Publishing." loading="lazy"></div>
+        </div>
+      </figure>
+    </section>
+
+    <!-- 08 · Redesigned: App Store ──────────────────────── -->
+    <section class="slide">
+      <p class="label">Redesigned</p>
+      <div class="words">
+        <h2>The App Store keeps company apps and project apps apart</h2>
+      </div>
+      <figure class="pic">
+        <img src="projects/Studio%20V2/staged/appstore.webp" alt="The App Store split into company-level apps, available in every project, and project apps, which override the company's defaults." loading="lazy">
+      </figure>
+    </section>
+
+    <!-- 09 · Result ─────────────────────────────────────── -->
+    <section class="slide slide--fit" id="result">
+      <p class="label">Result</p>
+      <div class="words">
+        <h2>Seven clicks became three, and three levels became one</h2>
+        <p>Counted from matched recordings of the same task in the old and new versions. The rebuild went out to live customers with no downtime.</p>
+        <p>What I'd measure next: time to publish a first item, how often support gets asked where something is, and whether people switch from the panel or still go back to the dashboard.</p>
+      </div>
+      <a class="next" href="verity-v2.html">No Black Box: AI trust in compliance review <span aria-hidden="true">→</span></a>
+    </section>
+
+  </main>
+
+</body>
+</html>

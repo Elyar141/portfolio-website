@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet" />
+  <title>Not a Form – Elshan Azadi</title>
+  <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+  <link rel="stylesheet" href="case-deck.css" />
+  <script src="case-deck.js"></script>
+  <style>
+    /* Global Encounters only: a list of short items in three columns. */
+    .points { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 2.4vw, 36px); max-width: 1000px; }
+    .points li { padding: 14px 0; border-top: 1px solid rgba(25,23,18,.16); }
+    .points b { display: block; font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+    .points span { font-size: 15px; }
+    @media (max-width: 700px) { .points { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <nav id="site-nav" aria-label="Main">
+    <a href="index.html">Elshan Azadi</a>
+    <a href="index.html#work">Work</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+
+  <main class="deck">
+
+    <!-- 00 · Title ─────────────────────────────────────── -->
+    <section class="slide slide--hero" id="intro">
+      <div>
+        <p class="eyebrow">Platform redesign<span>·</span>2026<span>·</span>UX/UI</p>
+        <h1>Not a Form</h1>
+        <p class="hero-line">Heritage journeys, youth camps across 36 countries, talent programmes. The portal that took the applications read like paperwork, so the redesign makes it read like the start of the trip.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>UX/UI design, sole designer</dd></div>
+        <div><dt>Domain</dt><dd>Community platform, applications</dd></div>
+        <div><dt>Built with</dt><dd>Figma</dd></div>
+        <div><dt>Type</dt><dd>Platform redesign</dd></div>
+      </dl>
+    </section>
+
+    <!-- 01 · Problem ────────────────────────────────────── -->
+    <section class="slide slide--split">
+      <p class="label">Problem</p>
+      <div class="words">
+        <h2>Nothing told you where you were going</h2>
+        <p>No photography, no progression, no hierarchy, and all four programmes looked identical. Every fault produced the same feeling: an administrative task.</p>
+      </div>
+      <figure class="pic">
+        <img src="projects/global%20encounter/deck/legacy-form-step3.webp" alt="The old application form at step three: eight tabs across the top, teal chrome, and grey fields." loading="lazy">
+      </figure>
+    </section>
+
+    <!-- 02 · Before: login and dashboard ────────────────── -->
+    <section class="slide">
+      <p class="label">Before</p>
+      <div class="words">
+        <h2>A faded map and five identical cards</h2>
+        <p>Logging in took two screens over a washed-out world map. The dashboard gave five teal cards the same weight, with a half-finished application buried somewhere behind them.</p>
+      </div>
+      <div class="duo">
+        <figure class="pic"><img src="projects/global%20encounter/deck/legacy-login.webp" alt="The old login: a small box over a faded world map." loading="lazy"></figure>
+        <figure class="pic"><img src="projects/global%20encounter/deck/legacy-dashboard.webp" alt="The old dashboard: five teal cards of equal weight and a list of links below." loading="lazy"></figure>
+      </div>
+    </section>
+
+    <!-- 03 · Before: the form ───────────────────────────── -->
+    <section class="slide slide--split">
+      <p class="label">Before</p>
+      <div class="words">
+        <h2>All eight steps before a single field</h2>
+        <p>The form opened on every one of its steps at once, as a row of tabs. No progress, no sense of how far there was to go.</p>
+      </div>
+      <figure class="pic">
+        <img src="projects/global%20encounter/deck/legacy-form-steps.webp" alt="The old form's first screen: eight step tabs across the top and a long block of grey text." loading="lazy">
+      </figure>
+    </section>
+
+    <!-- 04 · Solution ───────────────────────────────────── -->
+    <section class="slide slide--fit">
+      <p class="label">Solution</p>
+      <div class="words">
+        <h2>It should feel like the beginning of a journey, not like filing a form</h2>
+        <p>Every decision that follows comes out of that one line. The flow became six screens, each asking one question.</p>
+      </div>
+      <ol class="points">
+        <li><b>Login</b><span>Where am I going?</span></li>
+        <li><b>Dashboard</b><span>Which programme?</span></li>
+        <li><b>Selection</b><span>Which one exactly?</span></li>
+        <li><b>Applicant</b><span>Who is this for?</span></li>
+        <li><b>Step one</b><span>What's on offer?</span></li>
+        <li><b>Step two</b><span>What do you prefer?</span></li>
+      </ol>
+    </section>
+
+    <!-- 05 · Redesigned: login ──────────────────────────── -->
+    <section class="slide slide--split">
+      <p class="label">Redesigned</p>
+      <div class="words">
+        <h2>The first screen says where you're going</h2>
+        <p>Email and password collapse onto one screen, over a full-bleed photograph of the Amber Fort. Before anyone types a character, they know what this is for.</p>
+      </div>
+      <figure class="pic">
+        <img src="projects/global%20encounter/deck/login.webp" alt="The new login: one sign-in card over a full-bleed photograph of the Amber Fort." loading="lazy">
+      </figure>
+    </section>
+
+    <!-- 06 · Redesigned: dashboard ──────────────────────── -->
+    <section class="slide slide--split">
+      <p class="label">Redesigned</p>
+      <div class="words">
+        <h2>Two cards worth dwelling on</h2>
+        <p>A personal greeting, then two hero programmes with destination photography and an apply button. Everything secondary drops to a text link: photography means dwell, text means utility.</p>
+      </div>
+      <figure class="pic">
+        <img src="projects/global%20encounter/deck/dashboard.webp" alt="The new dashboard: a greeting, two large photographic programme cards, and three text-led programmes below." loading="lazy">
+      </figure>
+    </section>
+
+    <!-- 07 · Redesigned: applicant ──────────────────────── -->
+    <section class="slide slide--split">
+      <p class="label">Redesigned</p>
+      <div class="words">
+        <h2>Who is this application for?</h2>
+        <p>People often apply for a family member, so the form asks first. Two cards, one already carrying an in-progress badge, and Continue stays inactive until one is picked.</p>
+      </div>
+      <figure class="pic">
+        <img src="projects/global%20encounter/deck/applicant.webp" alt="Applicant selection: an existing applicant with an in-progress badge, a new-application card, and a disabled Continue button." loading="lazy">
+      </figure>
+    </section>
+
+    <!-- 08 · Redesigned: step one ───────────────────────── -->
+    <section class="slide slide--split">
+      <p class="label">Redesigned</p>
+      <div class="words">
+        <h2>Eight tabs became one step</h2>
+        <p>Step one opens with a welcome, every destination with its dates and price, and a progress bar that's there before the first field.</p>
+      </div>
+      <figure class="pic">
+        <img src="projects/global%20encounter/deck/step-one.webp" alt="The new step one: a progress bar across the top, a welcome, the destinations with dates and prices, and the registration type." loading="lazy">
+      </figure>
+    </section>
+
+    <!-- 09 · Result ─────────────────────────────────────── -->
+    <section class="slide slide--fit" id="result">
+      <p class="label">Result</p>
+      <div class="words">
+        <h2>Six decisions, carried through the whole platform</h2>
+        <p>Set in the first milestone and carried unchanged through the rest.</p>
+      </div>
+      <ol class="points">
+        <li><b>Cabinet Grotesk</b><span>Geometric, with warmth, in place of a generic extra-light sans.</span></li>
+        <li><b>A colour per programme</b><span>Each keeps its own accent. Teal is reserved for anything interactive.</span></li>
+        <li><b>Photography as context</b><span>Used where dwelling is right, withheld where speed is.</span></li>
+        <li><b>No rounded corners</b><span>Sharp edges: editorial rather than generic SaaS.</span></li>
+        <li><b>Cream, not white</b><span>#F8F7F5 for the page; white for containers and cards.</span></li>
+        <li><b>One decision per screen</b><span>Progressive disclosure instead of everything at once.</span></li>
+      </ol>
+      <a class="next" href="designsystem-v2.html">No Handoff: a design system with three readers <span aria-hidden="true">→</span></a>
+    </section>
+
+  </main>
+</body>
+</html>

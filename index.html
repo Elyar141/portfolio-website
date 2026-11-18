@@ -150,6 +150,9 @@ html.arriving #word,html.arriving #pen,html.arriving #pen-result{transition:opac
 .pen-knob:focus-visible .pen-handle{stroke:var(--blush);stroke-width:2;paint-order:stroke}
 .pen-knob:focus-visible .pen-hit{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 3}
 .pen-knob{pointer-events:all;cursor:grab;touch-action:none}
+/* Touch: no dragging (it fought the page scroll). A tap in the box moves
+   the nearer handle there instead; see the script. */
+@media(pointer:coarse){.pen-knob{pointer-events:none;touch-action:auto}}
 body.is-penning,body.is-penning .pen-knob{cursor:grabbing}
 
 /* The pointer becomes one more mark over the name; set from the lens test,
@@ -330,7 +333,10 @@ a.contact-row-value:hover .contact-row-icon{transform:translate(2px,-2px)}
    by the script), so each picture rises out of its own line and covers the
    rows above it, not the one you are on. It glides between rows on the
    landing's travel curve rather than jumping. */
-.shot{position:absolute;left:var(--shot-x,0);top:var(--shot-at,0);transform:translateY(calc(-100% - 6px));z-index:5;
+/* Lifted out of the pinned work section to the page itself (the script
+   moves it), so it draws over the case-study panel's green edge instead of
+   under it; placed in window pixels. Hidden while the panel is open. */
+.shot{position:fixed;left:var(--shot-x,0);top:var(--shot-at,0);transform:translateY(calc(-100% - 6px));z-index:31;
   margin:0;pointer-events:none;display:grid;transition:top .5s cubic-bezier(.22,1,.36,1)}
 /* Each keeps its own proportions and stands on the same line, flush with
    the list's left edge. */
@@ -341,8 +347,9 @@ a.contact-row-value:hover .contact-row-icon{transform:translate(2px,-2px)}
 .shot img.is-on{opacity:1;transform:none}
 /* The experiments are the lesser tier, and their pictures say so: smaller
    than Selected work's, at about two thirds of the size. */
-.other .shot img{max-width:clamp(150px,16vw,250px);max-height:clamp(100px,18vh,170px)}
+.shot--other img{max-width:clamp(150px,16vw,250px);max-height:clamp(100px,18vh,170px)}
 @media(max-width:900px),(hover:none){.shot{display:none}}
+html.cs-open .shot{display:none}
 
 /* The way out to a project: see the script of the same name. */
 .pixwipe{position:fixed;inset:0;z-index:20;width:100%;height:100%;pointer-events:none;display:none}
@@ -524,10 +531,10 @@ html.cs-open,html.cs-open body{overflow:hidden}
     <nav class="worklist" id="work" aria-label="Selected work"><i id="projects"></i>
       <h2>Selected work</h2>
       <ol>
-        <li><a href="designsystem.html"><small>Design system</small><b>No Handoff</b><span>An AI-driven design system, audited on every pass.</span><i>Shipped</i></a></li>
-        <li><a href="studio.html"><small>Navigation redesign</small><b>Studio, rebuilt</b><span>From maze to momentum: redesigning navigation.</span><i>Shipped</i></a></li>
-        <li><a href="verity.html"><small>AI trust UX</small><b>Verity</b><span>Building trust into an AI that is sometimes wrong.</span><i>Concept</i></a></li>
-        <li><a href="globalencounters.html"><small>Platform redesign</small><b>Global Encounters</b><span>Redesigning a digital platform for a global youth community.</span><i>Case study</i></a></li>
+        <li><a href="designsystem-v2.html"><small>Design system</small><b>No Handoff</b><span>An AI-driven design system, audited on every pass.</span><i>Shipped</i></a></li>
+        <li><a href="studio-v2.html"><small>Navigation redesign</small><b>Studio, rebuilt</b><span>From maze to momentum: redesigning navigation.</span><i>Shipped</i></a></li>
+        <li><a href="verity-v2.html"><small>AI trust UX</small><b>Verity</b><span>Building trust into an AI that is sometimes wrong.</span><i>Concept</i></a></li>
+        <li><a href="globalencounters-v2.html"><small>Platform redesign</small><b>Global Encounters</b><span>Redesigning a digital platform for a global youth community.</span><i>Case study</i></a></li>
       </ol>
     </nav>
     <!-- The third column: what used to be the last screen, brought up
@@ -816,7 +823,7 @@ function penPath(g){const [x1,y1,x2,y2]=EASE,S=1000;g.beginPath();g.moveTo(0,S);
 
 /* Air kept above the box, and room below it for the doing word. */
 const TOP=30,BOT=32;
-let U=1,UY=1,PAD=0,K=2,mw=0,mh=0,SIDE=0,SH=0;
+let U=1,UY=1,PAD=0,K=2,mw=0,mh=0,SIDE=0,SH=0,BOXL=0;
 /* Up to 900px the dock lives at the foot of the intro rather than fixed to
    the window (see the .intro>.dock rule), so the diagram scrolls with the
    page: placed in page pixels instead of window pixels. */
@@ -836,7 +843,7 @@ function bake(){
      of the intro, from the first line down past the last; its x axis is the
      column's width; and it reaches a band below the text, where the fill
      shows clear of the words. */
-  const ps=textEl.querySelectorAll(':scope>p'),r0=ps[0].getBoundingClientRect(),r1=ps[ps.length-1].getBoundingClientRect(),
+  const tr0=textEl.getBoundingClientRect(),ps=textEl.querySelectorAll(':scope>p'),r0=ps[0].getBoundingClientRect(),r1=ps[ps.length-1].getBoundingClientRect(),
     AX=10,                                        /* the y axis, just left of the text */
     sw=Math.round(textEl.clientWidth),            /* x axis: the column's width */
     below=Math.round(clamp(sw*.5,110,170)),       /* the band under the text */
@@ -844,6 +851,8 @@ function bake(){
     gap=parseFloat(getComputedStyle(dockEl).marginTop)||0,
     side=sw;
   U=sw/1000;UY=sh/1000;PAD=pad;SIDE=sw;SH=sh;
+  /* Where the box starts on screen, so the side word can be kept on it. */
+  BOXL=tr0.left-AX-pad;
   W=sw+pad*2;H=sh+pad*2;
   cvs.style.width=W+'px';cvs.style.height=H+'px';
   /* The mark now only holds the band below the text (and the doing word). */
@@ -921,7 +930,10 @@ function drawHandles(){
   /* The side words sit where the guides meet the axes, held far enough in
      from the corners that a whole word always fits along the box. */
   set($p('.pen-x'),{transform:`translate(${clamp(ax,PAD+28,PAD+SIDE-28)} ${PAD+SH+20})`});
-  set($p('.pen-y'),{transform:`translate(${PAD-9} ${clamp(by,PAD+32,PAD+SH-32)}) rotate(-90)`});
+  /* On a phone the column starts close to the screen edge, and the side
+     word, standing just left of the axis, would fall off it: it is held
+     at least 15px in from the edge instead. */
+  set($p('.pen-y'),{transform:`translate(${Math.max(PAD-9,15-BOXL)} ${clamp(by,PAD+32,PAD+SH-32)}) rotate(-90)`});
   /* The line sits low on the fill, unless P2's guide runs through that
      band, when it steps up to sit just above the guide instead. The band
      is two lines tall, so a line that wraps as it types doesn't run into
@@ -990,6 +1002,24 @@ pen.addEventListener('keydown',e=>{const g=e.target.closest('.pen-knob');if(!g)r
   const d={ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!d)return;
   e.preventDefault();const k=+g.dataset.k,s=e.shiftKey?.05:.01;
   place(k,EASE[k*2]+d[0]*s,EASE[k*2+1]+d[1]*s)});
+/* Touch screens: a tap anywhere in the box glides the nearer handle to
+   it, so the curve can be played with without a drag that fights the
+   scroll. Links and buttons under the tap keep their own job. */
+if(matchMedia('(pointer:coarse)').matches){
+  let tween=0;
+  const glide=(k,tx,ty)=>{cancelAnimationFrame(tween);
+    const sx=EASE[k*2],sy=EASE[k*2+1],t0=performance.now(),D=REDUCE?0:420;
+    const step=now=>{const t=D?Math.min(1,(now-t0)/D):1,e=1-Math.pow(1-t,3);
+      place(k,sx+(tx-sx)*e,sy+(ty-sy)*e,t===1);if(t<1)tween=requestAnimationFrame(step)};
+    tween=requestAnimationFrame(step)};
+  document.addEventListener('click',e=>{
+    if(e.target.closest('a,button,input,textarea,select,.cs'))return;
+    const b=pen.getBoundingClientRect(),px=e.clientX-b.left,py=e.clientY-b.top,m=12;
+    if(px<PAD-m||px>PAD+SIDE+m||py<PAD-m||py>PAD+SH+m)return;
+    const x=clamp(1-(px-PAD)/SIDE,0,1),y=clamp(1-(py-PAD)/SH,0,1);
+    const d=k=>{const [hx,hy]=at(EASE[k*2],EASE[k*2+1]);return Math.hypot(hx-px,hy-py)};
+    glide(d(0)<=d(1)?0:1,x,y)});
+}
 updateWords(false);
 
 
@@ -1072,21 +1102,25 @@ document.fonts.ready.then(bake);
 document.querySelectorAll('.list').forEach(box=>{
 const list=box.querySelector('ol,.para'),fig=box.querySelector('.shot');
 if(!list||!fig)return;
+if(box.classList.contains('other'))fig.classList.add('shot--other');
+document.body.append(fig);
 const shots=[...fig.querySelectorAll('img')];
 const show=i=>shots.forEach(im=>im.classList.toggle('is-on',im.dataset.shot===i));
-/* offsetTop ignores the rows' rise-in transforms, so this is where the row
-   rests. The first reach puts the frame there without gliding in. */
+/* Measured on screen when the row is pointed at, by which time its rise-in
+   has settled. The first reach puts the frame there without gliding in. */
 let shown=false;
 /* In the paragraph the picture stands over the name itself, so it takes
    the link's own left edge as well as its line. */
-const at=a=>{const li=a.closest('li'),y=(li?li.offsetTop:a.offsetTop)+'px';
+const at=a=>{const li=a.closest('li'),r=(li||a).getBoundingClientRect(),y=r.top+'px';
   if(!shown)fig.style.transition='none';fig.style.setProperty('--shot-at',y);
-  fig.style.setProperty('--shot-x',(li?0:a.offsetLeft)+'px');
+  fig.style.setProperty('--shot-x',(li?box.getBoundingClientRect().left:r.left)+'px');
   if(!shown){fig.offsetWidth;fig.style.transition='';shown=true}};
 list.addEventListener('mouseleave',()=>{shown=false});
 list.querySelectorAll('a[data-shot]').forEach(a=>{const on=()=>{at(a);show(a.dataset.shot)};
   a.addEventListener('mouseenter',on);a.addEventListener('focus',on)});
 list.addEventListener('mouseleave',()=>show(null));
+/* Placed in window pixels, so a scroll would leave it behind: it clears. */
+addEventListener('scroll',()=>{if(shown||shots.some(im=>im.classList.contains('is-on'))){show(null);shown=false}},{passive:true});
 list.addEventListener('focusout',e=>{if(!list.contains(e.relatedTarget))show(null)});
 });
 </script>

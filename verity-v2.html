@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet" />
+  <title>No Black Box – Elshan Azadi</title>
+  <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+  <link rel="stylesheet" href="case-deck.css" />
+  <script src="case-deck.js"></script>
+  <style>
+    /* Verity only: the three columns between verdict and decision, and the six patterns. */
+    .bridge { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: clamp(16px, 2.4vw, 36px); max-width: 1000px; color: var(--ink); }
+    .bridge-head { padding-bottom: 8px; border-bottom: 1.5px solid var(--ink); font-weight: 600; font-size: 16px; }
+    .bridge ul { list-style: none; }
+    .bridge li { padding: 10px 0; border-bottom: 1px solid rgba(25,23,18,.14); font-size: 16px; font-weight: 500; }
+    .bridge li:last-child { border-bottom: 0; }
+    .bridge li small { display: block; font-size: 14px; font-weight: 400; color: var(--soft); }
+    .bridge .mid .bridge-head { color: #4b2f6e; border-color: #4b2f6e; }
+    .patterns { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 2.4vw, 36px); max-width: 1000px; }
+    .patterns li { padding: 14px 0; border-top: 1px solid rgba(25,23,18,.16); }
+    .patterns b { display: block; font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+    .patterns span { font-size: 15px; }
+    @media (max-width: 700px) {
+      .bridge { grid-template-columns: 1fr; }
+      .patterns { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="site-nav" aria-label="Main">
+    <a href="index.html">Elshan Azadi</a>
+    <a href="index.html#work">Work</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+
+  <main class="deck">
+
+    <!-- 00 · Title ─────────────────────────────────────── -->
+    <section class="slide slide--hero" id="intro">
+      <div>
+        <p class="eyebrow">AI trust UX<span>·</span>2026<span>·</span>Concept</p>
+        <h1>No Black Box</h1>
+        <p class="hero-line">An AI reviews compliance documents, and it is sometimes wrong. So it shows the text it read, names what it couldn't confirm, and never overwrites a human decision.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Research framing, UX strategy, UI</dd></div>
+        <div><dt>Domain</dt><dd>ESG compliance, enterprise SaaS</dd></div>
+        <div><dt>Built with</dt><dd>Figma, React, shadcn/ui</dd></div>
+        <div><dt>Type</dt><dd>Concept work</dd></div>
+      </dl>
+    </section>
+
+    <!-- 01 · Context ────────────────────────────────────── -->
+    <section class="slide slide--fit">
+      <p class="label">Context</p>
+      <div class="words">
+        <h2>One missing document fails the whole audit</h2>
+        <p>A sustainability manager gathers certificates, energy reports and supplier audits, then hands the set to external auditors once a year. Today that happens over email and shared drives.</p>
+      </div>
+      <div class="stats">
+        <div><b>40</b><small>Compliance requirements</small></div>
+        <div><b>15+</b><small>Supplier sources</small></div>
+        <div><b>6</b><small>Weeks to submit</small></div>
+        <div><b>1</b><small>Gap fails the audit</small></div>
+      </div>
+    </section>
+
+    <!-- 02 · Problem ────────────────────────────────────── -->
+    <section class="slide slide--fit">
+      <p class="label">Problem</p>
+      <div class="words">
+        <h2>A score is not an explanation</h2>
+        <p>Verity's AI checks whether a document satisfies a requirement, and it is sometimes wrong. A confidence number asks the reviewer to believe a verdict they can't check. In compliance, acting on a wrong one fails the audit.</p>
+      </div>
+    </section>
+
+    <!-- 03 · Solution ───────────────────────────────────── -->
+    <section class="slide">
+      <p class="label">Solution</p>
+      <div class="words">
+        <h2>Put the evidence between the verdict and the decision</h2>
+        <p>Take the middle away and the decision is a click, not a judgment.</p>
+      </div>
+      <div class="bridge">
+        <div>
+          <div class="bridge-head">The machine</div>
+          <ul><li>A verdict<small>Sometimes wrong</small></li></ul>
+        </div>
+        <div class="mid">
+          <div class="bridge-head">On screen first</div>
+          <ul>
+            <li>The exact text it read</li>
+            <li>The page it came from</li>
+            <li>What it couldn't confirm</li>
+          </ul>
+        </div>
+        <div>
+          <div class="bridge-head">The human</div>
+          <ul><li>A decision<small>Accept, or override</small></li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · Designed: overview ─────────────────────────── -->
+    <section class="slide slide--split">
+      <p class="label">Designed</p>
+      <div class="words">
+        <h2>Every requirement on one surface</h2>
+        <p>Status, owner and due date for all forty, so a gap is visible long before the deadline is.</p>
+      </div>
+      <figure class="pic">
+        <img src="projects/case%20study%20materials/requirements%20dashboard.webp" alt="The requirements dashboard: totals for in review, need action and fulfilled, then every requirement with its status, documents, due date and owner." loading="lazy">
+      </figure>
+    </section>
+
+    <!-- 05 · Designed: evidence ─────────────────────────── -->
+    <section class="slide">
+      <p class="label">Designed</p>
+      <div class="words">
+        <h2>Evidence, not verdicts</h2>
+        <p>Every criterion opens to the exact text the AI read, the page it came from, and one line on what it found. The label says what the AI found, never why it matches. Whether the evidence is enough stays a human call.</p>
+      </div>
+      <figure class="pic">
+        <img src="projects/case%20study%20materials/expanded%20criteria.webp" alt="A requirement's criteria opened: for each, the text extracted from the document, the page and section it was found on, and what the AI found." loading="lazy">
+      </figure>
+    </section>
+
+    <!-- 06 · Designed: the reasoning arrives first ──────── -->
+    <section class="slide">
+      <p class="label">Designed</p>
+      <div class="words">
+        <h2>The reasoning arrives first</h2>
+        <p>Criteria resolve one at a time as the document is read. By the time the verdict lands, it's a summary of what was already on screen, not the output of a spinner.</p>
+      </div>
+      <figure class="pic">
+        <video muted loop playsinline preload="metadata" poster="projects/case%20study%20materials/upload-and-review-poster.jpg"
+               aria-label="A document uploaded to a requirement: the criteria resolve one by one with the text they were found in, and the methodology criterion ends flagged for review.">
+          <source src="projects/case%20study%20materials/upload-and-review.mp4" type="video/mp4">
+        </video>
+      </figure>
+    </section>
+
+    <!-- 07 · Designed: uncertainty ──────────────────────── -->
+    <section class="slide">
+      <p class="label">Designed</p>
+      <div class="words">
+        <h2>It names what it can't confirm</h2>
+        <p>Not “verification failed” but the exact gap: ISO 14064 is cited, and the document never says whether Scope 2 was market-based or location-based. The criterion is flagged for review and links to the section the AI read.</p>
+      </div>
+      <figure class="pic">
+        <img src="projects/case%20study%20materials/uncertainty.webp" alt="A document marked needs review: four of five criteria verified, and the methodology criterion opened with the text it found and the gap it couldn't confirm." loading="lazy">
+      </figure>
+    </section>
+
+    <!-- 08 · Designed: override ─────────────────────────── -->
+    <section class="slide">
+      <p class="label">Designed</p>
+      <div class="words">
+        <h2>Override is first-class</h2>
+        <p>Going against the AI takes a written reason. The note is logged beside the original flag, timestamped, and the finding is never deleted. Both layers stay visible to whoever checks this decision later.</p>
+      </div>
+      <figure class="pic">
+        <img src="projects/case%20study%20materials/certify%20manual%20approval.webp" alt="The certify manual approval dialog: the unverified criterion, a required verification note, and a confirmation checkbox, over the document review." loading="lazy">
+      </figure>
+    </section>
+
+    <!-- 09 · Result ─────────────────────────────────────── -->
+    <section class="slide slide--fit" id="result">
+      <p class="label">Result</p>
+      <div class="words">
+        <h2>Six patterns. Remove one and trust breaks.</h2>
+      </div>
+      <ol class="patterns">
+        <li><b>Extracted source text</b><span>The raw evidence, not the conclusion.</span></li>
+        <li><b>Page and section citation</b><span>Exactly where to look, no searching.</span></li>
+        <li><b>Graduated states</b><span>Verified, needs review and wrong document, each with its own weight.</span></li>
+        <li><b>Specific uncertainty</b><span>Names the gap. An explanation, not a status.</span></li>
+        <li><b>First-class override</b><span>A legitimate action with its own flow, not an emergency exit.</span></li>
+        <li><b>Preserved AI reasoning</b><span>Override adds a layer and never erases one.</span></li>
+      </ol>
+      <div class="words">
+        <p>The open question: the written reason slows the reflex, but it can't make someone care.</p>
+      </div>
+      <a class="next" href="globalencounters-v2.html">Global Encounters: redesigning a platform for a youth community <span aria-hidden="true">→</span></a>
+    </section>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet" />
+  <title>No Handoff – Elshan Azadi</title>
+  <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+  <link rel="stylesheet" href="case-deck.css" />
+  <script src="case-deck.js"></script>
+  <style>
+    /* No Handoff only: two sources feeding one loop. */
+    .loop { color: var(--ink); width: 100%; max-width: 1000px; }
+    .loop-src { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.4vw, 36px); }
+    .loop-head { padding-bottom: 8px; border-bottom: 1.5px solid var(--ink); font-weight: 600; font-size: 16px;
+                 display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .loop-head span { font-weight: 400; font-size: 13px; color: var(--soft); }
+    .loop-src p { margin-top: 10px; font-size: 16px; font-weight: 500; }
+    .loop-src p small { display: block; font-size: 14px; font-weight: 400; color: var(--soft); margin-top: 2px; }
+    .loop-steps { list-style: none; margin-top: clamp(28px, 3vw, 44px);
+                  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(28px, 3vw, 48px); }
+    .loop-steps li { position: relative; padding: 12px 0; border-top: 1.5px solid var(--ink); }
+    .loop-steps li:not(:last-child)::after {
+      content: '\2192'; position: absolute; right: calc(clamp(28px, 3vw, 48px) / -2); top: 50%;
+      transform: translate(50%, -50%); color: var(--soft);
+    }
+    .loop-steps small { display: block; font-size: 13px; color: var(--soft); margin-bottom: 2px; }
+    .loop-steps span { font-size: 16px; font-weight: 600; }
+    .loop-back { margin-top: 10px; font-size: 14px; color: var(--soft); }
+    .loop-back span { margin-right: 6px; }
+    @media (max-width: 700px) {
+      .loop-src { grid-template-columns: 1fr; }
+      .loop-steps { grid-template-columns: 1fr 1fr; }
+      .loop-steps li::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="site-nav" aria-label="Main">
+    <a href="index.html">Elshan Azadi</a>
+    <a href="index.html#work">Work</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+
+  <main class="deck">
+
+    <!-- 00 · Title ─────────────────────────────────────── -->
+    <section class="slide slide--hero" id="intro">
+      <div>
+        <p class="eyebrow">Design system<span>·</span>2026<span>·</span>lilaquadrat</p>
+        <h1>No Handoff</h1>
+        <p class="hero-line">Figma describes a product. Code is the product. With one designer next to a team of developers, the two kept drifting apart. So Studio's design system, its rulebook and the shipped product are one artifact, written for three readers: designers, developers, and the agent that now builds UI from the same parts.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Product designer, sole design owner</dd></div>
+        <div><dt>Product</dt><dd>Studio, B2B content platform</dd></div>
+        <div><dt>Built with</dt><dd>Vue, Less, Claude Code</dd></div>
+        <div><dt>Status</dt><dd>Shipped, in daily use</dd></div>
+      </dl>
+    </section>
+
+    <!-- 01 · Problem ────────────────────────────────────── -->
+    <section class="slide slide--fit">
+      <p class="label">Problem</p>
+      <div class="words">
+        <h2>A description drifts from the thing it describes</h2>
+        <p>Every mockup had to be translated into code by a developer, and every translation drifted a little: a spacing value nobody chose, a button variant that existed in one screen only.</p>
+        <p>Now an agent builds UI from the same parts too. Where a person makes a judgment call, an agent fills the gap with a confident guess.</p>
+      </div>
+    </section>
+
+    <!-- 02 · Solution: two sources, one loop ───────────── -->
+    <section class="slide">
+      <p class="label">Solution</p>
+      <div class="words">
+        <h2>Two sources, one loop</h2>
+        <p>A style guide for people and a rulebook for the agent, both describing the code that ships. I design inside the product, and every change goes round the same loop before it reaches the team.</p>
+      </div>
+      <div class="loop">
+        <div class="loop-src">
+          <div>
+            <div class="loop-head">The style guide <span>For people</span></div>
+            <p>Renders the real shipped partials<small>Documentation that can't go stale</small></p>
+          </div>
+          <div>
+            <div class="loop-head">The rulebook <span>For the agent</span></div>
+            <p>Every pattern written as a check<small>The same knowledge, as context</small></p>
+          </div>
+        </div>
+        <ol class="loop-steps">
+          <li><small>Designer</small><span>Design in the product</span></li>
+          <li><small>Script + agent</small><span>/design-check</span></li>
+          <li><small>Agent</small><span>/design-push</span></li>
+          <li><small>Developers</small><span>/design-review</span></li>
+        </ol>
+        <p class="loop-back"><span aria-hidden="true">&#8634;</span>Every lap ends where it started, so a mistake can't outlive one pass.</p>
+      </div>
+    </section>
+
+    <!-- 03 · Style guide: the parts ─────────────────────── -->
+    <section class="slide slide--split" id="guide">
+      <p class="label">Style guide</p>
+      <div class="words">
+        <h2>What you see is what ships</h2>
+        <p>Not a Storybook and not a hand-kept copy: a route inside the product that mounts the real partials, 45 specimens of them. It can't go stale, because it is the code.</p>
+        <p>Foundations first, then every form control in each of its states.</p>
+      </div>
+      <figure class="pic">
+        <video muted loop playsinline preload="metadata" poster="projects/design-system%20v2/guide-parts-poster.jpg"
+               aria-label="The style guide scrolling through its foundations (tokens, spacing, breakpoints) and its form controls: text input, select, date picker, checkbox and radio groups, upload area, chips and captions, each rendered live from the shipped partials.">
+          <source src="projects/design-system%20v2/guide-parts.mp4" type="video/mp4">
+        </video>
+      </figure>
+    </section>
+
+    <!-- 04 · Style guide: how it behaves ────────────────── -->
+    <section class="slide slide--split">
+      <p class="label">Style guide</p>
+      <div class="words">
+        <h2>Down to how each part behaves</h2>
+        <p>Then navigation, panels and tiles, and the interaction patterns: how a destructive action arms, how a save closes, where the remove button sits.</p>
+        <p>The guide ends on the rulebook checklist, the same list <code>/design-check</code> audits against.</p>
+      </div>
+      <figure class="pic">
+        <video muted loop playsinline preload="metadata" poster="projects/design-system%20v2/guide-behaviour-poster.jpg"
+               aria-label="The style guide continuing through navigation, panels, tiles and icons to the interaction patterns (destructive flow, success then close, the actions footer) and the rulebook checklist at the end.">
+          <source src="projects/design-system%20v2/guide-behaviour.mp4" type="video/mp4">
+        </video>
+      </figure>
+    </section>
+
+    <!-- 05 · Rulebook: a behavioural rule ───────────────── -->
+    <section class="slide" id="rulebook">
+      <p class="label">Rulebook</p>
+      <div class="words">
+        <h2>Judgment, written down</h2>
+        <p>To a person, a vague rule is a judgment call. To an agent, it's an invitation to invent a variant. So every pattern says when it applies, which part to use, and what not to do, and ends in a <code>Check:</code> line a machine can verify. This is the one for deleting things.</p>
+      </div>
+      <div class="excerpt">
+        <h3>4.4 Destructive action flow</h3>
+        <p>Permanent deletions are confirmed inline, never in an overlay. The footer button arms a confirm inside the same panel, with an acknowledgment where the loss can't be undone, and only then does the danger button act. While armed, the danger button sits left and the safe “Keep …” button sits right.</p>
+        <p>Which button depends on where the remove sits:</p>
+        <ul>
+          <li><b>danger-secondary</b> in a panel footer, standing alone on its own line</li>
+          <li><b>danger-ghost</b> inside a panel that already has outlines, so it doesn't add a third box</li>
+          <li><b>danger-quiet</b> next to a grey quiet button, so the pair share a shape</li>
+          <li><b>danger</b> for the confirm step only</li>
+        </ul>
+        <p class="check"><b>Check:</b> no <code>window.confirm</code>, no modal for deletions; armed footer = danger left, safe right.</p>
+      </div>
+      <div class="words"><p>25 patterns like this one, and every rule changes in the same commit as the code it describes.</p></div>
+    </section>
+
+    <!-- 06 · Enforcement ────────────────────────────────── -->
+    <section class="slide" id="check">
+      <p class="label">Enforcement</p>
+      <div class="words">
+        <h2>A script for the fixed rules, the agent for judgment</h2>
+        <p><code>/design-check</code> first runs a script over the change: raw hex, grey primitives, rounded corners, raw spacing and type, each with the token that should replace it.</p>
+        <p>The agent then reads what a script can't: a deletion without its inline confirm, a hand-built control that duplicates a partial. Its first full sweep found rounded corners in a product whose first rule is sharp corners. Some became written exceptions, the rest went sharp. The agent found them. I made the call.</p>
+      </div>
+      <figure class="pic pic--dark">
+        <video muted loop playsinline preload="metadata" poster="projects/design-system%20v2/design-check-poster.jpg"
+               aria-label="A real /design-check run at four times speed: the agent loads the rulebook, runs the script over the changed files, and returns each finding with its line and the rule it broke.">
+          <source src="projects/design-system%20v2/design-check-4x.mp4" type="video/mp4">
+        </video>
+      </figure>
+    </section>
+
+    <!-- 07 · Handoff ────────────────────────────────────── -->
+    <section class="slide slide--fit">
+      <p class="label">Handoff</p>
+      <div class="words">
+        <h2>The handoff is one command</h2>
+        <p><code>/design-push</code> carries branching, merging, conflicts, review packaging and cleanup, through three skills I wrote. I never touch git, and developers never reverse-engineer a mockup: they review real code with <code>/design-review</code>.</p>
+      </div>
+    </section>
+
+    <!-- 08 · Result ─────────────────────────────────────── -->
+    <section class="slide slide--fit" id="result">
+      <p class="label">Result</p>
+      <div class="stats">
+        <div><b>25</b><small>Patterns in the rulebook</small></div>
+        <div><b>30</b><small>Machine-checkable rules</small></div>
+        <div><b>45</b><small>Live specimens in the guide</small></div>
+        <div><b>146</b><small>Review handoffs</small></div>
+      </div>
+      <div class="words">
+        <h2>Agents do the watching. I answer for it.</h2>
+        <p>Screens can be generated now, but always from something: the tokens, the components, the rules. That part doesn't move, and it's the job. When something ships wrong, “the agent decided” isn't an answer.</p>
+      </div>
+      <a class="next" href="studio-v2.html">Studio, rebuilt: the navigation this system serves <span aria-hidden="true">→</span></a>
+    </section>
+
+  </main>
+</body>
+</html>
