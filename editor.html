@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet" />
+  <title>Redesigning the Editor – Elshan Azadi</title>
+  <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+  <link rel="stylesheet" href="case-deck.css" />
+  <script src="case-deck.js"></script>
+  <style>
+    /* Editor only. All the Before slides first, on a cool grey with hollow
+       pins, then all the After slides on the blush with solid pins. The
+       claim is set large; the pins and notes say what to look at. */
+    :root { --before: #e9e5e3; }
+
+    .words h2.claim { font-size: clamp(24px, 2.6vw, 38px); font-weight: 500; letter-spacing: -.025em; line-height: 1.18;
+             color: var(--ink); max-width: 24ch; margin-bottom: .55em; }
+    .label b { color: var(--ink); font-weight: 600; }
+    .slide--before { background: var(--before); }
+
+    /* Pins on a screenshot, and the notes they point to. */
+    .pinned { position: relative; }
+    /* Soft markers: a small blush tag on the picture, no shadow,
+       and a plain muted number beside each note. No filled circles. */
+    .pin { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
+           min-width: 20px; height: 20px; padding: 0 5px; border-radius: 5px; display: grid; place-items: center;
+           background: var(--card); color: var(--ink); font: 500 11.5px/1 'Space Grotesk', Arial, sans-serif;
+           font-variant-numeric: tabular-nums; }
+    .notes { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+             gap: 18px clamp(20px, 2.4vw, 36px); max-width: 1100px; }
+    .notes li { display: grid; grid-template-columns: 14px 1fr; gap: 10px; font-size: 15px; line-height: 1.5; }
+    .notes li::before { content: attr(data-n); font-size: 12px; font-weight: 500; line-height: 1.9;
+                        color: #8c8c8c; font-variant-numeric: tabular-nums; }
+    .notes b { color: var(--ink); font-weight: 500; }
+    .notes--col { grid-template-columns: 1fr; max-width: 420px; }
+
+    .shots { display: grid; gap: clamp(14px, 2vw, 28px); align-items: start; }
+    /* Keep every picture row to a comprehensive size: on a wide monitor the
+       screenshots stay near their own resolution instead of being blown up. */
+    .slide > .shots { max-width: 1080px; }
+    /* The new designs (After slides) show 20% larger than the old ones. */
+    .slide:not(.slide--before) > .shots { max-width: 1296px; }
+    .stack { display: grid; gap: clamp(14px, 2vw, 28px); align-content: start; }
+
+    .tried { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(20px, 2.4vw, 36px); max-width: 1000px; }
+    .tried li { padding: 14px 0; border-top: 1px solid rgba(25,23,18,.16); }
+    .tried b { display: block; font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+    .tried span { font-size: 15px; }
+
+    @media (max-width: 860px) {
+      .shots { grid-template-columns: 1fr !important; }
+      .shots .narrow { max-width: 360px; }
+    }
+    @media (max-width: 700px) { .tried { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <nav id="site-nav" aria-label="Main">
+    <a href="index.html">Elshan Azadi</a>
+    <a href="index.html#work">Work</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+
+  <main class="deck">
+
+    <!-- 00 · Title ─────────────────────────────────────── -->
+    <section class="slide slide--hero" id="intro">
+      <div>
+        <p class="eyebrow">Editor redesign<span>·</span>2026<span>·</span>lilaquadrat</p>
+        <h1>Redesigning the Editor</h1>
+        <p class="hero-line">The editor is where Studio's customers build their pages, module by module. The old one hid the page behind tables, tabs and modes. The rebuild opens on the page, and gives every control one of two jobs: take you somewhere, or do something on the screen you're on.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Product designer, sole design owner</dd></div>
+        <div><dt>Product</dt><dd>Studio editor, B2B content platform</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Status</dt><dd>Shipped</dd></div>
+      </dl>
+    </section>
+
+    <!-- ══ BEFORE ══════════════════════════════════════════ -->
+
+    <!-- B1 · Building a page ───────────────────────────── -->
+    <section class="slide slide--before">
+      <p class="label"><b>Before</b> · 1 of 3 · Building a page</p>
+      <div class="words">
+        <h2 class="claim">You built the page without seeing it.</h2>
+        <p>The editor opened on a table of records under four unlabelled icons. Once you opened a page, the canvas stayed blank and the modules sat in a small card in the corner.</p>
+      </div>
+      <div class="shots" style="grid-template-columns: 2.3fr 1fr">
+        <figure class="pic pinned">
+          <img src="projects/editor/legacy-page-full.webp" alt="The old editor: viewport tabs over a blank page, and in the top right Publish, Tools and Settings tabs over a small card with two NO ID modules, then a back arrow and Save." loading="lazy">
+          <span class="pin" style="--x:35%; --y:60%">1</span>
+          <span class="pin" style="--x:68.5%; --y:24%">2</span>
+        </figure>
+        <figure class="pic pinned narrow">
+          <img src="projects/editor/legacy-module.webp" alt="The old module screen up close: an ID header with an up arrow, Text, List and Links in capitals, a greyed-out Variant, More options, Copy and Remove in one grey strip, and Save." loading="lazy">
+          <span class="pin" style="--x:18%; --y:4.6%">3</span>
+          <span class="pin" style="--x:50%; --y:81%">4</span>
+        </figure>
+      </div>
+      <ol class="notes">
+        <li data-n="1"><span><b>A blank canvas</b> while you edited.</span></li>
+        <li data-n="2"><span><b>Modules in a corner card</b>, each one shouting NO ID in capitals.</span></li>
+        <li data-n="3"><span><b>A bare ID and an up arrow</b>: the way back was a guess.</span></li>
+        <li data-n="4"><span><b>Copy and Remove</b> in the same grey strip, the destructive one no different.</span></li>
+      </ol>
+    </section>
+
+    <!-- B2 · Status and publishing ─────────────────────── -->
+    <section class="slide slide--before">
+      <p class="label"><b>Before</b> · 2 of 3 · Status and publishing</p>
+      <div class="words">
+        <h2 class="claim">The status was hidden, and Publish couldn't publish.</h2>
+        <p>Publishing itself happened in a separate Publish app, in a popover about records, methods and times.</p>
+      </div>
+      <div class="shots" style="grid-template-columns: 1fr 1fr 1fr; max-width: 980px">
+        <figure class="pic pinned">
+          <img src="projects/editor/legacy-settings.webp" alt="The old Settings tab: Data with tags, description, layout and publish status, HTML settings, PDF and print settings, and Live preview." loading="lazy">
+          <span class="pin" style="--x:80%; --y:30.8%">1</span>
+        </figure>
+        <figure class="pic pinned">
+          <img src="projects/editor/legacy-publish.webp" alt="The old Publish tab: a single sentence saying the record's status must be publish, a back arrow and Save." loading="lazy">
+          <span class="pin" style="--x:90%; --y:32%">2</span>
+        </figure>
+        <figure class="pic pinned">
+          <img src="projects/editor/legacy-tools.webp" alt="The old Tools tab: Delete this data, Duplicate this data and View history buttons, then Export and Import." loading="lazy">
+          <span class="pin" style="--x:50%; --y:21%">3</span>
+        </figure>
+      </div>
+      <ol class="notes" style="grid-template-columns: 1fr 1fr 1fr; max-width: 980px; column-gap: clamp(14px, 2vw, 28px)">
+        <li data-n="1"><span><b>The status lived in Settings › Data</b>, between tags and layout, out of sight while you worked.</span></li>
+        <li data-n="2"><span><b>The Publish tab</b> only said the status “must be publish”. No button.</span></li>
+        <li data-n="3"><span><b>Duplicate and Delete</b> side by side in a Tools tab, with Export and Import.</span></li>
+      </ol>
+    </section>
+
+    <!-- B3 · AI ────────────────────────────────────────── -->
+    <section class="slide slide--before">
+      <p class="label"><b>Before</b> · 3 of 3 · AI</p>
+      <div class="shots" style="grid-template-columns: minmax(0, 540px) 1fr; align-items: center; column-gap: clamp(28px, 4vw, 72px)">
+        <div class="shots narrow" style="grid-template-columns: 1fr 1fr">
+          <figure class="pic pinned">
+            <img src="projects/editor/legacy-ai-input.webp" alt="The old AI input mode: an empty What should be done? box, Start AI, and a checkbox beside each field." loading="lazy">
+            <span class="pin" style="--x:60%; --y:29.5%">1</span>
+            <span class="pin" style="--x:75%; --y:80%">2</span>
+          </figure>
+          <figure class="pic pinned">
+            <img src="projects/editor/legacy-ai-fast.webp" alt="The old AI fast actions mode: Fill it, Remove errors, Rewrite it, Shorten it and Lengthen it as grey buttons, and a checkbox beside each field." loading="lazy">
+            <span class="pin" style="--x:55%; --y:18.5%">3</span>
+          </figure>
+        </div>
+        <div>
+          <div class="words" style="margin-bottom:28px">
+            <h2 class="claim">AI was three modes behind three icons.</h2>
+            <p>A sparkle on every field, an input mode and a fast-actions mode. Getting from one to the next meant switching.</p>
+          </div>
+          <ol class="notes notes--col">
+            <li data-n="1"><span><b>An empty “What should be done?”</b> You had to know what to ask before you could ask it.</span></li>
+            <li data-n="2"><span><b>A checkbox on every field</b> to say which ones it could touch.</span></li>
+            <li data-n="3"><span><b>Fast actions were another mode</b>, behind another icon.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ AFTER ═══════════════════════════════════════════ -->
+
+    <!-- A1 · Building a page ───────────────────────────── -->
+    <section class="slide">
+      <p class="label"><b>After</b> · 1 of 4 · Building a page</p>
+      <div class="words">
+        <h2 class="claim">You build the page while looking at it.</h2>
+        <p>The editor opens on the page itself, and the column beside it shows how the page is built.</p>
+      </div>
+      <div class="shots" style="grid-template-columns: 4fr 1fr">
+        <figure class="pic pinned">
+          <img src="projects/editor/new-page.webp" alt="The new editor: the page preview fills the left, and the column on the right holds the page name, a Draft status, Settings and Viewport, the modules under Header, Content and Footer, and Publish and Save." loading="lazy">
+          <span class="pin" style="--x:3.5%; --y:15%">1</span>
+          <span class="pin" style="--x:72.9%; --y:16.9%">2</span>
+        </figure>
+        <figure class="pic pinned narrow">
+          <img src="projects/editor/new-module.webp" alt="The module screen up close: a breadcrumb Modules › Text, Add ID, Text, List and Links, then Variants and More Options under Settings, Remove and Duplicate, and Publish and Save." loading="lazy">
+          <span class="pin" style="--x:45%; --y:12.3%">3</span>
+          <span class="pin" style="--x:34%; --y:45.8%">4</span>
+        </figure>
+      </div>
+      <ol class="notes">
+        <li data-n="1"><span><b>The page fills the screen</b>, and changes show as you make them.</span></li>
+        <li data-n="2"><span><b>Header, Content and Footer</b> are always shown, so an empty one still tells you it's there.</span></li>
+        <li data-n="3"><span>A <b>breadcrumb</b> says where you are and takes you back.</span></li>
+        <li data-n="4"><span><b>Content first</b>, then Variants and options under a Settings line. Remove is red.</span></li>
+      </ol>
+    </section>
+
+    <!-- A2 · Going: switcher and new page ─────────────── -->
+    <section class="slide">
+      <p class="label"><b>After</b> · 2 of 4 · Going somewhere</p>
+      <div class="shots" style="grid-template-columns: 1.5fr 1fr; align-items: start; column-gap: clamp(28px, 4vw, 64px)">
+        <div style="display:grid; gap: clamp(22px, 2.6vw, 36px)">
+          <div class="words">
+            <h2 class="claim">Everything that takes you somewhere lives in one switcher.</h2>
+            <p>Other pages, a new page and other apps open over the canvas, so you never leave it. A new page needs only its name.</p>
+          </div>
+          <figure class="pic pinned">
+            <img src="projects/editor/new-switcher-crop.webp" alt="The switcher: an Apps · homepage bar, search, New page and Publish buttons, and the list of pages with Draft or Ready and when they changed, then All pages (4)." loading="lazy">
+            <span class="pin" style="--x:21%; --y:6.4%">1</span>
+            <span class="pin" style="--x:75.8%; --y:24.3%">2</span>
+            <span class="pin" style="--x:31.5%; --y:41.4%">3</span>
+          </figure>
+          <ol class="notes" style="grid-template-columns: 1fr 1fr">
+            <li data-n="1"><span>The bar names <b>where you are</b> and opens other apps.</span></li>
+            <li data-n="2"><span><b>New page</b> and <b>Publish</b> are labelled buttons, not icons to guess at.</span></li>
+            <li data-n="3"><span>Pages <b>by name</b>, with Draft or Ready beside each.</span></li>
+            <li data-n="4"><span>The form asks for <b>a name, not an ID</b>, and the common answers are already picked.</span></li>
+          </ol>
+        </div>
+        <figure class="pic pinned">
+          <img src="projects/editor/new-page-form.webp" alt="The new page form over the dimmed editor: a required Name with a plain explanation, Type with Page selected, Application with Browser selected, a Filename, and Create page." loading="lazy">
+          <span class="pin" style="--x:62%; --y:23.2%">4</span>
+        </figure>
+      </div>
+    </section>
+
+    <!-- A3 · Doing: status and publishing ─────────────── -->
+    <section class="slide">
+      <p class="label"><b>After</b> · 3 of 4 · Doing something here</p>
+      <div class="words">
+        <h2 class="claim">Status, Publish and Duplicate sit on the page, one click each.</h2>
+        <p>The Publish app now lives inside the editor, so a page goes from Draft to Ready to live without leaving it.</p>
+      </div>
+      <div class="shots" style="grid-template-columns: minmax(0, 300px) minmax(0, 1.3fr) minmax(240px, 1fr); align-items: start; column-gap: clamp(20px, 3vw, 48px)">
+        <div class="stack narrow">
+          <figure class="pic pinned">
+            <img src="projects/editor/new-panel-top.webp" alt="The top of the column: the page name and its status, Draft, with a toggle; Settings and Viewport below." loading="lazy">
+            <span class="pin" style="--x:78%; --y:27%">1</span>
+          </figure>
+          <figure class="pic pinned">
+            <img src="projects/editor/new-menu.webp" alt="The bottom of the column: the ⋮ menu open with Duplicate and Delete, beside Publish and Save." loading="lazy">
+            <span class="pin" style="--x:52%; --y:50%">2</span>
+            <span class="pin" style="--x:31%; --y:70%">3</span>
+          </figure>
+        </div>
+        <figure class="pic pinned">
+          <img src="projects/editor/new-publish-dialog.webp" alt="The publish dialog: Ready to publish?, a note that the page is still a draft and should be set to Ready first, then the page, state, filename, destination, address and timing, Back, and a disabled Publish now." loading="lazy">
+          <span class="pin" style="--x:94%; --y:20%">4</span>
+        </figure>
+        <ol class="notes notes--col">
+          <li data-n="1"><span><b>Draft or Ready</b> is always in view and one click to change. Only a Ready page can be published.</span></li>
+          <li data-n="2"><span><b>Publish sits beside Save</b>, in the same place on every screen.</span></li>
+          <li data-n="3"><span><b>Duplicate and Delete</b> moved into the ⋮. The Tools tab is gone.</span></li>
+          <li data-n="4"><span>Publishing lists what will happen, and if the page is still a draft it <b>says so and how to fix it</b>.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- A4 · AI ────────────────────────────────────────── -->
+    <section class="slide">
+      <p class="label"><b>After</b> · 4 of 4 · AI</p>
+      <div class="shots" style="grid-template-columns: minmax(0, 420px) 1fr; align-items: center; column-gap: clamp(28px, 4vw, 72px)">
+        <figure class="pic pinned narrow">
+          <img src="projects/editor/new-ai-top.webp" alt="The new AI panel: an AI button, 2 fields selected, five preset chips, a free-text line, and the fields with ticked pink labels." loading="lazy">
+          <span class="pin" style="--x:77%; --y:27.5%">1</span>
+          <span class="pin" style="--x:87%; --y:50%">2</span>
+          <span class="pin" style="--x:35%; --y:85.5%">3</span>
+        </figure>
+        <div>
+          <div class="words" style="margin-bottom:28px">
+            <h2 class="claim">One button, one panel: pick the fields, then the job.</h2>
+          </div>
+          <ol class="notes notes--col">
+            <li data-n="1"><span><b>One AI button</b> per module opens one panel, in place of three modes.</span></li>
+            <li data-n="2"><span><b>Five common jobs are one click each</b>, with a line underneath for anything else, all in the same place.</span></li>
+            <li data-n="3"><span><b>Tick the fields the AI may change.</b> The panel counts them: “2 fields selected”.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result ───────────────────────────────────────── -->
+    <section class="slide slide--fit" id="result">
+      <p class="label">Result</p>
+      <div class="words">
+        <h2>Shipped, and in daily use</h2>
+        <p>The new editor is live, and customers have moved over to it. They told us it makes working with the editor much easier.</p>
+      </div>
+      <ol class="tried">
+        <li><b>On the page</b><span>The editor opens on the canvas, with the modules beside it.</span></li>
+        <li><b>One switcher</b><span>Pages, new pages and other apps in one place, over the canvas.</span></li>
+        <li><b>Draft and Ready</b><span>Status always in view, and publishing built into the editor.</span></li>
+        <li><b>One AI panel</b><span>Pick the fields, then the job, in place of three modes.</span></li>
+      </ol>
+      <a class="next" href="verity-v2.html">No Black Box: AI trust in compliance review <span aria-hidden="true">→</span></a>
+    </section>
+
+  </main>
+</body>
+</html>
