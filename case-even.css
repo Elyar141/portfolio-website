@@ -1,0 +1,26 @@
+/* Loaded after case-deck.css: every slide has the same height, and the title slide shows the product.
+   One picture sits beside its words; pairs of pictures go under them. Small screens keep their natural height. */
+.words h2 { font-size: clamp(26px, 2.6vw, 40px); font-weight: 480; letter-spacing: -.035em; line-height: 1.1; margin-bottom: .6em; text-wrap: balance; }
+.words { max-width: 760px; }
+.words p { max-width: var(--prose); }
+.slide--hero { justify-content: flex-start; gap: clamp(28px, 3.4vw, 52px); }
+.slide--hero .facts { margin-top: 0; }
+.duo p { margin-top: 8px; font-size: 14px; color: var(--soft); }
+
+@media (min-width: 980px) {
+  :root { --h: max(calc(100vh - var(--nav-h) - var(--edge)), 640px); --pad: clamp(28px, 3.2vw, 56px); }
+  html.in-panel { --h: max(calc(100vh - var(--edge) * 2), 640px); }
+  .slide, .slide--fit, html.in-panel .slide, html.in-panel .slide--fit { min-height: var(--h); }
+  .slide:has(> .label) { padding-block: calc(var(--pad) + 14px) var(--pad); }
+  .slide--split .words h2 { font-size: clamp(24px, 2.3vw, 36px); }
+
+  .slide--hero { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-content: center; align-items: center; column-gap: clamp(34px, 4.4vw, 84px); }
+  .slide--hero h1 { font-size: clamp(40px, 4.6vw, 84px); letter-spacing: -.06em; line-height: .98; margin-bottom: .4em; text-wrap: balance; }
+  .slide--hero .hero-line { font-size: clamp(15px, 1.2vw, 18px); }
+  .slide--hero .facts { grid-column: 1 / -1; width: 100%; }
+
+  /* Pictures never push a slide past the shared height. */
+  .slide--split > figure:not(.duo) { width: 100%; max-width: calc((var(--h) - var(--pad) * 2 - 14px) * 1.4); justify-self: end; }
+  .slide > .duo, .slide > figure > .duo { max-width: calc((var(--h) - var(--pad) * 2 - 240px) * 3.2); }
+  .slide--split .duo { max-width: calc((var(--h) - var(--pad) * 2 - 90px) * 1.6); }
+}

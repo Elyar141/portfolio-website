@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shifts · Elshan Azadi</title>
+  <meta name="description" content="Shifts is where event organisers plan their crew. How a working but unusable MVP became a plan you can read at a glance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="case-deck.css" />
+  <link rel="stylesheet" href="case-even.css" />
+  <script src="case-deck.js"></script>
+  <style>
+    /* Shifts is told as a story: each slide opens with one full sentence, large enough to be read on its own. */
+    .ask { font-weight: 480; color: var(--ink); text-wrap: balance; }
+    .ask { font-size: clamp(30px, 4.4vw, 68px); letter-spacing: -.05em; line-height: 1.02; max-width: 17em; margin: 0; }
+    .panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); align-items: start; max-width: 1000px; }
+    .panels p { margin-top: 10px; font-size: 14px; color: var(--soft); }
+    .plain { list-style: none; max-width: 580px; }
+    .plain li + li { margin-top: 1em; }
+    .plain b { color: var(--ink); font-weight: 600; }
+    @media (max-width: 700px) { .panels { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+
+  <nav id="site-nav" aria-label="Main">
+    <a href="index.html">Elshan Azadi</a>
+    <a href="index.html#work">Work</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+
+  <main class="deck">
+
+    <section class="slide slide--hero" id="intro">
+      <div>
+        <p class="eyebrow">New product<span>·</span>2026<span>·</span>lilaquadrat</p>
+        <h1>Who is working, and where is someone missing?</h1>
+        <p class="hero-line">Shifts is where event organisers plan their crew. We built it together with them. The first version worked, but it was hard to use. I redesigned it so the plan answers those two questions by itself.</p>
+      </div>
+      <figure class="pic">
+        <img src="projects/Shifts/web/plan.webp" srcset="projects/Shifts/web/plan-1200.webp 1200w, projects/Shifts/web/plan.webp 2200w" sizes="(min-width: 980px) 55vw, 94vw" width="2200" height="1375" alt="A four-day festival plan in Shifts: one column per work area, each shift with its people, and a badge saying 7 of 18 shifts are fulfilled.">
+      </figure>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Product designer</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>For</dt><dd>Event organisers</dd></div>
+        <div><dt>Starting point</dt><dd>A working MVP</dd></div>
+      </dl>
+    </section>
+
+    <section class="slide" id="context">
+      <p class="label">Context</p>
+      <p class="ask">How might an organiser see the whole event at once, and fix a gap before the doors open?</p>
+      <div class="words">
+        <p>Bar, kitchen, entrance, stage: every area of an event needs enough people at the right hour. The organisers we worked with planned this by hand, across messy workflows, so nothing showed them where the plan had a hole.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--split" id="mvp">
+      <p class="label">The MVP</p>
+      <div class="words">
+        <h2>The first version could do almost everything. Using it was the problem.</h2>
+        <p>It already had autofill, coverage and conflict checks. When we tested it, the screen kept getting in the way: the tools were four icons without names, the summary was stacked over four lines, people’s names were cut in half on short shifts, and one click on Remove took a whole day out without asking.</p>
+      </div>
+      <figure class="pic">
+        <img src="projects/Shifts/web/mvp-plan.webp" width="2200" height="1366" alt="The MVP: a plan summary in capitals over four lines, four unlabelled icon buttons, and short shifts whose names are cut in half." loading="lazy">
+      </figure>
+    </section>
+
+    <section class="slide slide--split" id="colour">
+      <p class="label">Decision 1</p>
+      <div class="words">
+        <h2>The colour tells you where someone is missing</h2>
+        <p>In the MVP, a shift’s shade was random and meant nothing. Now every work area has one colour, and a shift starts pale and gets darker as people are added, so the pale ones are the ones to look at. Here, Dinner has nobody yet, and Late is one person short.</p>
+      </div>
+      <figure class="pic">
+        <img src="projects/Shifts/web/day.webp" width="2200" height="1542" alt="One day in the plan: full shifts in strong colours, Late a shade lighter, and Dinner palest because nobody is assigned." loading="lazy">
+      </figure>
+    </section>
+
+    <section class="slide slide--split" id="panel">
+      <p class="label">Decision 2</p>
+      <div class="words">
+        <h2>Four screens for one shift became one panel</h2>
+        <p>Details, editing, requirements and people each had their own screen, and people came in pages, so someone already on the shift could be hiding on page two. Now a shift opens as a preview beside the plan. The pencil turns the details into fields right there, and choosing people is one step deeper, with a breadcrumb that says where Back goes.</p>
+      </div>
+      <div class="panels">
+        <figure class="pic"><img src="projects/Shifts/web/mvp-picker.webp" alt="MVP: the separate people screen, with the shift details repeated on top, unlabelled tools, and people split over three pages." loading="lazy"><p>Before: people on their own screen</p></figure>
+        <figure class="pic"><img src="projects/Shifts/web/shift.webp" alt="New: the shift panel with details, structures and the people on this shift in one place." loading="lazy"><p>After: everything about the shift</p></figure>
+        <figure class="pic"><img src="projects/Shifts/web/people.webp" alt="New: choosing people one step deeper in the same panel, with search, filters and how many shifts each person already has." loading="lazy"><p>After: choosing people, same panel</p></figure>
+      </div>
+    </section>
+
+    <section class="slide slide--split" id="conflict">
+      <p class="label">Decision 3</p>
+      <div class="words">
+        <h2>A conflict sits on the person it’s about</h2>
+        <p>Amira is booked for Early and Late, and the two overlap. The warning used to sit on a line of its own, so every person took up two rows. Now it’s a small icon in front of the name, a red outline on both shifts, and a link that jumps to the right day.</p>
+      </div>
+      <figure class="pic">
+        <img src="projects/Shifts/web/conflict.webp" alt="Two overlapping bar shifts outlined in red, with a warning icon in front of Amira Haddad in both." loading="lazy">
+      </figure>
+    </section>
+
+    <section class="slide" id="autofill">
+      <p class="label">Decision 4</p>
+      <div class="words">
+        <h2>Autofill suggests. The organiser decides.</h2>
+        <p>Autofill was in the MVP too, as one more grey icon. Now it has Studio’s AI colour and says what it will do before it runs. Everyone it adds is marked, and nothing is saved until the organiser presses Save.</p>
+      </div>
+      <div class="duo">
+        <figure class="pic"><img src="projects/Shifts/web/before.webp" alt="Before autofill: Dinner is empty and the plan is not fully staffed." loading="lazy"><p>Before</p></figure>
+        <figure class="pic"><img src="projects/Shifts/web/after.webp" alt="After autofill: Dinner has two people marked Added, the plan is fully staffed, and Save is active." loading="lazy"><p>After, waiting for Save</p></figure>
+      </div>
+    </section>
+
+    <section class="slide slide--fit" id="next">
+      <p class="label">What’s next</p>
+      <div class="words">
+        <h2>What I’d still change</h2>
+        <ul class="plain">
+          <li><b>The colours are picked by chance.</b> They come from the work area’s ID, so two areas can end up looking alike. I proposed a fixed palette.</li>
+          <li><b>A full plan should feel finished.</b> The badge is purple at 39% and at 100%. I’d like it to turn green.</li>
+          <li><b>I don’t have usage numbers yet.</b> I’d measure how long it takes to staff an event from start to finish, and how many autofill suggestions organisers keep.</li>
+        </ul>
+        <p style="margin-top:1.6em;font-size:14px;color:var(--soft)">The event and the people in these screens are sample data.</p>
+      </div>
+      <a class="next" href="studio-v3.html">Studio, rebuilt: how seven clicks became three <span>→</span></a>
+    </section>
+
+  </main>
+</body>
+</html>
