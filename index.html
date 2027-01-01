@@ -8,11 +8,11 @@
 <meta name="theme-color" content="#f6f4ef">
 <link rel="preload" href="fonts/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-/* The word "complicated" starts as a mess and is tidied once the page is up.
+/* The word "complicated" starts as a mess and the green dot tidies it once the page is up.
    Set before the first paint; without JS or with reduced motion it is simply tidy. */
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('mess', 'intro-on');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('mess', 'intro-on', 'dotted');
 /* If the script at the end ever fails, nothing may stay hidden. */
-setTimeout(() => { if (!window.revealed) document.documentElement.classList.remove('mess', 'intro-on'); }, 3000);
+setTimeout(() => { if (!window.revealed) document.documentElement.classList.remove('mess', 'intro-on', 'dotted'); }, 3000);
 </script>
 <style>
 @font-face{font-family:Switzer;src:url(fonts/Switzer-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap}
@@ -49,18 +49,23 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media(min-width:901px){.intro-on .cs{animation:side .9s var(--out) .8s backwards}}
 
 /* ── The sentence ── */
-.hero h1{font-size:var(--hero);font-weight:400;letter-spacing:-.052em;line-height:.96;margin-left:-.05em;padding-top:clamp(20px,5vh,64px)}
-/* The cursor over the headline: a green dot, a big one behind the letters of "complicated" */
+.hero h1{font-size:var(--hero);font-weight:400;letter-spacing:-.052em;line-height:1.02;margin-left:-.05em;padding-top:clamp(20px,5vh,64px)}
+/* The green dot: it untangles "complicated", then rests as the dot of the question mark.
+   Over the headline it is the cursor, a big one behind the letters of "complicated". */
 .hero h1{position:relative;isolation:isolate}
 .dot{position:absolute;left:0;top:0;z-index:-1;pointer-events:none;visibility:hidden}
 .dot::before{content:'';position:absolute;width:1.15em;height:1.15em;left:-.575em;top:-.575em;border-radius:50%;background:#bfe07a;transform:scale(0);transition:transform .45s var(--out)}
-.has-dot{cursor:none}.has-dot .dot{visibility:visible}.has-dot .dot::before{transform:scale(.2)}.has-dot.on-knot .dot::before{transform:scale(1)}
+.has-dot{cursor:none}.has-dot .dot,.at-work .dot,.at-rest .dot{visibility:visible}
+.at-rest .dot::before{transform:scale(.113)}.has-dot .dot::before{transform:scale(.2)}.on-knot .dot::before{transform:scale(1)}
+/* The question mark without its own dot; .282em is where the gap sits in Switzer at this line height */
+.q{display:inline-block}.dotted .q{clip-path:inset(-.3em -.3em .282em)}
 .knot i.near{transition-duration:.28s;transition-delay:0s}
 .knot{cursor:inherit}
 .hero h1 .row{display:block;white-space:nowrap}
 .knot{display:inline-block;white-space:nowrap}
 .knot i{display:inline-block;font-style:normal;transition:transform 1.1s var(--out);transition-delay:calc(var(--n)*38ms)}
-.mess .knot i{transform:translate(var(--x),var(--y)) rotate(var(--r));transition-duration:.35s;transition-delay:0s}
+.mess .knot i:not(.ok){transform:translate(var(--x),var(--y)) rotate(var(--r));transition-duration:.35s;transition-delay:0s}
+.knot i.ok{transition-duration:.85s;transition-delay:0s}
 .intro{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);margin:clamp(44px,9vh,104px) 0 clamp(56px,10vh,110px)}
 .intro p{grid-column:7/-1;font-size:var(--lead);line-height:1.32;letter-spacing:-.014em;max-width:34em}
 
@@ -98,6 +103,16 @@ h2.big{font-weight:400;font-size:var(--h2);letter-spacing:-.035em;line-height:1.
 .about p{grid-column:1/11;font-size:var(--h2);line-height:1.16;letter-spacing:-.03em;text-wrap:pretty}
 .contact{margin-top:var(--section);padding-bottom:clamp(28px,5vh,56px)}
 .contact h2{font-size:var(--display);font-weight:400;letter-spacing:-.052em;line-height:.96;margin-left:-.05em}
+/* The dot comes back once, rolls through the last word and ends the sentence */
+.contact h2{isolation:isolate}.last{white-space:nowrap}
+.stop{display:inline-block;position:relative;z-index:-1;color:transparent}
+.stop::after{content:'';position:absolute;left:.049em;top:.715em;width:.13em;height:.13em;border-radius:50%;background:#bfe07a}
+.intro-on .rv.in .stop::after{animation:roll 1.7s calc(var(--d,0s) + .45s) backwards}
+@keyframes roll{
+  0%{transform:translate(-5.4em,-.2em) scale(0);animation-timing-function:var(--out)}
+  22%{transform:translate(-4.9em,-.2em) scale(8.8);animation-timing-function:cubic-bezier(.65,0,.35,1)}
+  74%{transform:translate(-.5em,-.2em) scale(8.8);animation-timing-function:var(--out)}
+  100%{transform:none}}
 .contact div{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(40px,8vh,88px)}
 .pill{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:999px;font-size:var(--lead);letter-spacing:-.014em;background:var(--stone);transition:background .2s,color .2s}
 .pill.main{background:var(--ink);color:var(--paper);min-width:10.5em;justify-content:center}
@@ -126,7 +141,7 @@ h2.big{font-weight:400;font-size:var(--h2);letter-spacing:-.035em;line-height:1.
 html.cs-open{overflow:hidden}
 
 @media(max-width:900px){
-  :root{--strip:0px;--hero:clamp(3rem,17vw,9rem);--display:clamp(2.9rem,14.4vw,7rem)}
+  :root{--strip:0px;--hero:clamp(2.9rem,16vw,9rem);--display:clamp(2.9rem,14.4vw,7rem)}
   .hero h1 .row>span{display:block}
   .intro p{grid-column:1/-1}
   .work{grid-template-columns:minmax(0,1fr)}
@@ -145,7 +160,7 @@ html.cs-open{overflow:hidden}
 
 <main id="top">
   <section class="hero">
-    <h1><span class="vh">Give me the complicated one.</span><span aria-hidden="true"><span class="dot" id="dot"></span><span class="row"><span>Give me the</span></span><span class="row"><span><span class="knot" id="knot">complicated</span></span> <span>one.</span></span></span></h1>
+    <h1><span class="vh">Which part got complicated?</span><span aria-hidden="true"><span class="dot" id="dot"></span><span class="row"><span>Which</span> <span>part got</span></span><span class="row"><span><span class="knot" id="knot">complicated</span><span class="q" id="q">?</span></span></span></span></h1>
     <div class="intro"><p>I’m Elshan, a product designer and builder in Berlin, mostly in B2B and enterprise. I prototype fast, test with real behaviour, and carry the work through to production design systems.</p></div>
   </section>
 
@@ -188,7 +203,7 @@ html.cs-open{overflow:hidden}
   <section class="about"><p class="rv">Lately, most of my curiosity goes to AI: how foundation models work, why they behave the way they do, and what that means for the people using them. I’ve been learning by building small tools where most of the design happened in the prompts.</p></section>
 
   <section class="contact" id="contact">
-    <h2 class="rv">Let’s make something worth maintaining.</h2>
+    <h2 class="rv">Let’s make something worth <span class="last">maintaining<span class="stop">.</span></span></h2>
     <div class="rv"><button class="pill main" type="button" id="copy" data-copy="azadielshan@gmail.com" aria-live="polite">Copy my email</button><a class="pill" href="https://www.linkedin.com/in/Elshan-Azadi" target="_blank" rel="noopener">LinkedIn</a></div>
   </section>
 </main>
@@ -217,35 +232,74 @@ const $ = (id) => document.getElementById(id), root = document.documentElement;
   window.revealed = true;
 }
 
-/* ── The knot: the complicated one, untangled. The cursor tangles it again. ── */
+/* ── The knot: the green dot untangles the word, then the cursor can tangle it again ── */
 {
-  const k = $('knot'), rnd = (i, s) => { const n = Math.sin(i * 91.7 + s * 47.3) * 4375.5; return (n - Math.floor(n)) * 2 - 1; };
+  const k = $('knot'), q = $('q'), rnd = (i, s) => { const n = Math.sin(i * 91.7 + s * 47.3) * 4375.5; return (n - Math.floor(n)) * 2 - 1; };
   k.innerHTML = [...k.textContent].map((ch, i) => `<i style="--n:${i};--x:${(rnd(i, 1) * .42).toFixed(2)}em;--y:${(rnd(i, 2) * .3).toFixed(2)}em;--r:${Math.round(rnd(i, 3) * 75)}deg">${ch}</i>`).join('');
-  let tm = setTimeout(() => root.classList.remove('mess'), 1050);
   const h = k.closest('h1'), dot = $('dot'), still = matchMedia('(prefers-reduced-motion: reduce)').matches, letters = [...k.children];
-  // Touch: a tap tangles the whole word once
-  if (!still) k.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'mouse') return; clearTimeout(tm); root.classList.add('mess'); tm = setTimeout(() => root.classList.remove('mess'), 520);
-  });
-  // Mouse: the dot sits exactly under the pointer and tangles only the letters it covers
-  let px = 0, py = 0, raf = 0;
-  const place = () => {
-    raf = 0;
-    const b = h.getBoundingClientRect(), x = px - b.left, y = py - b.top, on = x >= 0 && y >= 0 && x <= b.width && y <= b.height;
-    const em = parseFloat(getComputedStyle(h).fontSize), w = k.offsetWidth, l = k.offsetLeft, t = k.offsetTop;
-    const hit = on && x > l - em * .1 && x < l + w + em * .1 && y > t && y < t + k.offsetHeight;
-    h.classList.toggle('has-dot', on); h.classList.toggle('on-knot', hit);
-    if (on) dot.style.transform = `translate(${x}px,${y}px)`;
-    if (!still) letters.forEach((i, n) => {
-      const f = hit ? Math.max(0, 1 - Math.abs(i.offsetLeft + i.offsetWidth / 2 - x) / (em * .95)) : 0;
-      i.classList.toggle('near', f > 0);
-      i.style.transform = f ? `translate(${(rnd(n, 1) * .34 * f).toFixed(3)}em,${(rnd(n, 2) * .36 * f).toFixed(3)}em) rotate(${(rnd(n, 3) * 80 * f).toFixed(1)}deg)` : '';
-    });
+  let px = -1, py = -1, raf = 0, busy = !still, t0 = 0, x = 0, y = 0;
+  let wasOn = false, gx = 0, gy = 0, g0 = 0, gd = 0; // the glide between the question mark and the pointer
+  const SWEEP = 1500, LAND = 650;
+  // Everything is measured against the headline; rx, ry is the dot of the question mark
+  const geo = () => {
+    const b = h.getBoundingClientRect(), kb = k.getBoundingClientRect(), qb = q.getBoundingClientRect(), em = parseFloat(getComputedStyle(h).fontSize);
+    return { b, em, l: kb.left - b.left, t: kb.top - b.top, w: kb.width, kh: kb.height, rx: qb.left - b.left + em * .231, ry: qb.top - b.top + em * .81 };
   };
-  const ask = () => { if (!raf) raf = requestAnimationFrame(place); };
-  const track = (e) => { if (e.pointerType === 'mouse') { px = e.clientX; py = e.clientY; ask(); } };
+  const mid = (i) => i.offsetLeft - letters[0].offsetLeft + i.offsetWidth / 2;
+  const put = () => { dot.style.transform = `translate(${x}px,${y}px)`; };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(frame); };
+
+  // The dot goes through the word once and leaves every letter straight behind it
+  const work = (now, g) => {
+    t0 ||= now;
+    const t = now - t0, p = Math.min(1, t / SWEEP), e = p * .6 + (1 - Math.cos(Math.PI * p)) * .2, from = -g.em * .6, to = g.l + g.w - g.em * .2;
+    x = from + (to - from) * e; y = g.t + g.kh * .5 + Math.sin(p * Math.PI * 3) * g.em * .07;
+    letters.forEach((i) => { if (x > g.l + mid(i) - g.em * .1) i.classList.add('ok'); });
+    h.classList.add('at-work'); h.classList.toggle('on-knot', p < 1);
+    if (p === 1) {
+      const f = 1 - (1 - Math.min(1, (t - SWEEP) / LAND)) ** 4;
+      h.classList.add('at-rest');
+      x += (g.rx - x) * f; y += (g.ry - y) * f;
+      if (f === 1) {
+        busy = false; wasOn = false; h.classList.remove('at-work'); root.classList.remove('mess');
+        letters.forEach((i) => i.classList.remove('ok'));
+      }
+    }
+    put(); ask();
+  };
+
+  // Mouse: the dot sits exactly under the pointer and tangles only the letters it covers; without it, back to the question mark
+  const follow = (now, g) => {
+    const mx = px - g.b.left, my = py - g.b.top, on = mx >= 0 && my >= 0 && mx <= g.b.width && my <= g.b.height;
+    const hit = on && mx > g.l - g.em * .1 && mx < g.l + g.w + g.em * .1 && my > g.t && my < g.t + g.kh;
+    const tx = on ? mx : g.rx, ty = on ? my : g.ry;
+    if (on !== wasOn) { wasOn = on; gx = x - tx; gy = y - ty; g0 = now; gd = still ? 0 : on ? 240 : 700; }
+    const f = gd ? Math.max(0, 1 - (now - g0) / gd) ** 4 : 0;
+    x = tx + gx * f; y = ty + gy * f;
+    h.classList.toggle('has-dot', on); h.classList.toggle('on-knot', hit); h.classList.toggle('at-rest', !on && !still);
+    put();
+    if (!still) letters.forEach((i, n) => {
+      const d = hit ? Math.max(0, 1 - Math.abs(g.l + mid(i) - mx) / (g.em * .95)) : 0;
+      i.classList.toggle('near', d > 0);
+      i.style.transform = d ? `translate(${(rnd(n, 1) * .34 * d).toFixed(3)}em,${(rnd(n, 2) * .36 * d).toFixed(3)}em) rotate(${(rnd(n, 3) * 80 * d).toFixed(1)}deg)` : '';
+    });
+    if (f) ask();
+  };
+  const frame = (now) => { raf = 0; (busy ? work : follow)(now, geo()); };
+
+  if (!still) {
+    // The dot comes in together with the word; the far letters stay tangled long enough to be read as a mess
+    Promise.all([document.fonts.ready, new Promise((ok) => setTimeout(ok, 250))]).then(ask);
+    // Touch: a tap tangles the whole word and the dot comes to fix it again
+    k.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' || busy) return;
+      root.classList.add('mess'); busy = true; t0 = 0; setTimeout(ask, 480);
+    });
+  }
+  const track = (e) => { if (e.pointerType === 'mouse') { px = e.clientX; py = e.clientY; if (!busy) ask(); } };
   h.addEventListener('pointerenter', track); h.addEventListener('pointermove', track); h.addEventListener('pointerleave', track);
-  addEventListener('scroll', () => { if (h.classList.contains('has-dot')) ask(); }, { passive: true });
+  addEventListener('scroll', () => { if (!busy && h.classList.contains('has-dot')) ask(); }, { passive: true });
+  addEventListener('resize', () => { if (!busy) ask(); });
 }
 
 /* ── Copy the email ── */
